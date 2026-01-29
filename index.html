@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto Copy from index.txt</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    pre {
+      background: #f4f4f4;
+      padding: 15px;
+      border-radius: 6px;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Auto Copy Content</h2>
+<p>Content from <b>index.txt</b> is automatically copied on page load.</p>
+
+<pre id="content">Loading...</pre>
+
+<script>
+  // Run when page loads
+  window.onload = async function () {
+    try {
+      // Fetch content from index.txt
+      const response = await fetch('index.txt');
+      const text = await response.text();
+
+      // Show content on page
+      document.getElementById('content').textContent = text;
+
+      // Copy to clipboard
+      await navigator.clipboard.writeText(text);
+
+      console.log("Content copied to clipboard successfully!");
+    } catch (err) {
+      console.error("Error:", err);
+      document.getElementById('content').textContent =
+        "Failed to load or copy content.";
+    }
+  };
+</script>
+
+</body>
+</html>
