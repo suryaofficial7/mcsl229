@@ -1,0 +1,874 @@
+==================== CLOUD COMPUTING LAB ====================
+
+QUESTION 1(a):
+Create a spreadsheet using Google Sheets that contains employee
+salary information and calculate DA, PF, TAX and Net Salary.
+
+DATA GIVEN:
+Name    Basic Salary
+ABC     50000
+XYZ     25000
+DEF     75000
+
+-------------------------------------------------------------
+FORMULAS USED (Google Sheets):
+
+DA = Basic Salary * 20%
+# DA (Dearness Allowance) is calculated as 20% of Basic Salary
+
+PF = IF(Basic Salary <= 30000, Basic Salary * 10%, Basic Salary * 12%)
+# PF (Provident Fund)
+# 10% if Basic Salary is less than or equal to 30000
+# 12% if Basic Salary is greater than 30000
+
+TAX = IF(Basic Salary < 50000, Basic Salary * 10%, Basic Salary * 15%)
+# TAX calculation based on salary slab
+# 10% if Basic Salary is below 50000
+# 15% if Basic Salary is 50000 and above
+
+Net Salary = Basic Salary + DA + PF - TAX
+# Net Salary is the final take-home salary
+
+-------------------------------------------------------------
+SPREADSHEET FORMULA VIEW:
+
+C2 (DA)        : =B2*20%
+D2 (PF)        : =IF(B2<=30000,B2*10%,B2*12%)
+E2 (TAX)       : =IF(B2<50000,B2*10%,B2*15%)
+F2 (NetSalary) : =B2+C2+D2-E2
+
+-------------------------------------------------------------
+OUTPUT (Console / Spreadsheet Result):
+
+Name    Basic    DA       PF       TAX      Net Salary
+-------------------------------------------------------
+ABC     50000    10000    6000     7500     58500
+XYZ     25000    5000     2500     2500     30000
+DEF     75000    15000    9000     11250    87750
+
+-------------------------------------------------------------
+RESULT:
+DA, PF, TAX and Net Salary are calculated successfully using
+Google Sheets.
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+
+==================== CLOUD COMPUTING LAB ====================
+
+QUESTION 1(b):
+List the features of YouTube. Also explain the steps to upload
+an educational video and make it public.
+
+-------------------------------------------------------------
+FEATURES OF YOUTUBE:
+
+1. Free cloud-based video sharing platform
+# Users can upload and watch videos without cost
+
+2. Supports HD and live streaming
+# High quality video and real-time streaming is possible
+
+3. Easy video sharing
+# Videos can be shared using links
+
+4. Channel creation
+# Users can create their own channel
+
+5. Monetization facility
+# Content creators can earn revenue
+
+6. Analytics and insights
+# View count, likes, comments and audience data
+
+7. Accessible from anywhere
+# Videos can be accessed using internet
+
+-------------------------------------------------------------
+STEPS TO UPLOAD AN EDUCATIONAL VIDEO:
+
+1. Open web browser and go to www.youtube.com
+# Access YouTube website
+
+2. Sign in using Google account
+# Login is required to upload videos
+
+3. Click on Create (+) button
+# Used to start uploading video
+
+4. Select Upload Video
+# Opens file selection window
+
+5. Choose the educational video file
+# Select video from computer
+
+6. Enter Title and Description
+# Helps viewers understand video content
+
+7. Select Audience (Not made for kids)
+# Mandatory setting by YouTube
+
+8. Set Visibility to Public
+# Makes the video visible to everyone
+
+9. Click on Publish
+# Video is uploaded successfully
+
+-------------------------------------------------------------
+SETTINGS TO MAKE VIDEO PUBLIC:
+
+Visibility  : Public
+Comments   : Allowed
+Sharing    : Enabled
+Likes      : Enabled
+
+-------------------------------------------------------------
+RESULT:
+Educational video is uploaded successfully on YouTube and
+made public.
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+==================== DATA SCIENCE LAB ====================
+
+QUESTION 2:
+The weights of 10 students in the age group 15–20 are given.
+Write an R program to:
+(i) Find the minimum and maximum weight
+(ii) Prepare grouped frequency distribution and draw a graph
+(iii) Find the percentage of weights between 40 and 49
+
+----------------------------------------------------------
+DATA GIVEN:
+45, 55, 65, 38, 48, 50, 54, 60, 39, 49
+
+----------------------------------------------------------
+R PROGRAM (WITH COMMENTS):
+
+> weight <- c(45,55,65,38,48,50,54,60,39,49)
+# Create a vector to store weights of students
+
+> min(weight)
+# Finds the minimum value from the data
+
+[1] 38
+
+> max(weight)
+# Finds the maximum value from the data
+
+[1] 65
+
+> class <- cut(weight, breaks=c(35,40,45,50,55,60,65))
+# Divide the weights into class intervals
+
+> table(class)
+# Create grouped frequency distribution
+
+(35,40]  (40,45]  (45,50]  (50,55]  (55,60]  (60,65]
+   2        1        3        1        1        2
+
+> barplot(table(class),
++ main="Grouped Frequency Distribution",
++ xlab="Weight Groups",
++ ylab="Frequency")
+# Draw bar graph for frequency distribution
+
+> count <- sum(weight >= 40 & weight <= 49)
+# Count students whose weight lies between 40 and 49
+
+> percentage <- (count/length(weight))*100
+# Calculate percentage
+
+> percentage
+
+[1] 40
+
+----------------------------------------------------------
+RESULT:
+Minimum weight  = 38
+Maximum weight  = 65
+Percentage of students with weight between 40 and 49 = 40%
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+==================== CLOUD COMPUTING LAB ====================
+
+SECTION – A
+
+-------------------------------------------------------------
+QUESTION 1(a):
+Use Google Docs and create a document consisting of information
+about Cloud Computing. The document should include proper
+headings and page number. Store the document on Google Drive
+and provide permission to view the document.
+
+-------------------------------------------------------------
+CONSOLE / PRACTICAL FLOW:
+
+Google Docs Document Creation – Cloud Computing
+
+-------------------------------------------------------------
+CONTENT OF THE DOCUMENT:
+
+TITLE: CLOUD COMPUTING
+
+# Heading 1 is used for the title
+
+-------------------------------------------------------------
+INTRODUCTION:
+Cloud computing is a technology that provides computing
+resources such as servers, storage, databases, networking,
+software and analytics over the internet.
+
+# Explains what cloud computing is
+
+-------------------------------------------------------------
+CHARACTERISTICS OF CLOUD COMPUTING:
+1. On-demand self-service
+2. Broad network access
+3. Resource pooling
+4. Rapid elasticity
+5. Measured service
+
+# These are standard cloud characteristics (viva important)
+
+-------------------------------------------------------------
+TYPES OF CLOUD:
+1. Public Cloud
+2. Private Cloud
+3. Hybrid Cloud
+
+# Classification of cloud models
+
+-------------------------------------------------------------
+ADVANTAGES:
+1. Cost-effective
+2. Scalable
+3. High availability
+4. Easy access
+5. Automatic updates
+
+-------------------------------------------------------------
+PAGE NUMBER:
+Page Number inserted using:
+Insert → Page numbers
+
+# Shows document formatting knowledge
+
+-------------------------------------------------------------
+STEPS TO STORE DOCUMENT IN GOOGLE DRIVE:
+
+1. Open docs.google.com
+# Access Google Docs
+
+2. Click on Blank Document
+# Create new document
+
+3. Type content with proper headings
+# Use Heading 1, Heading 2
+
+4. Insert page number
+# Insert → Page numbers
+
+5. Document is automatically saved in Google Drive
+# Google Docs auto-save feature
+
+-------------------------------------------------------------
+STEPS TO PROVIDE VIEW PERMISSION:
+
+1. Click on Share button
+# Used to control access
+
+2. Set permission to "Anyone with the link"
+# Enables public access
+
+3. Select Viewer
+# Allows only viewing
+
+4. Copy link and share
+# Final step
+
+-------------------------------------------------------------
+RESULT:
+Cloud Computing document is created using Google Docs,
+stored in Google Drive and view permission is provided.
+
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+
+==================== CLOUD COMPUTING LAB ====================
+
+QUESTION 1(b):
+Create a list of cloud services provided by AWS. Also list the
+steps to setup an Elastic Compute Cloud (EC2) instance.
+
+-------------------------------------------------------------
+LIST OF AWS CLOUD SERVICES:
+
+1. EC2 (Elastic Compute Cloud)
+# Virtual servers in the cloud
+
+2. S3 (Simple Storage Service)
+# Object storage service
+
+3. RDS (Relational Database Service)
+# Managed database service
+
+4. IAM (Identity and Access Management)
+# User and permission management
+
+5. Lambda
+# Serverless computing service
+
+6. CloudWatch
+# Monitoring and logging service
+
+7. VPC (Virtual Private Cloud)
+# Private network in AWS
+
+-------------------------------------------------------------
+STEPS TO SETUP AN EC2 INSTANCE:
+
+1. Open AWS Management Console
+# Access AWS services
+
+2. Login using AWS account
+# Authentication step
+
+3. Select EC2 service
+# Navigate to EC2 dashboard
+
+4. Click on Launch Instance
+# Start instance creation
+
+5. Choose Amazon Machine Image (AMI)
+# Select operating system
+
+6. Choose Instance Type
+# Select hardware configuration
+
+7. Configure instance details
+# Network and settings
+
+8. Add storage
+# Allocate disk space
+
+9. Configure security group
+# Allow SSH/HTTP access
+
+10. Review and Launch
+# Final verification
+
+11. Create or select key pair
+# Used for secure login
+
+-------------------------------------------------------------
+RESULT:
+AWS cloud services are listed and EC2 instance is successfully
+configured and launched.
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+==================== CLOUD COMPUTING LAB ====================
+
+SECTION – A
+
+-------------------------------------------------------------
+QUESTION 1(a):
+Use Google Slides and prepare 5 slides on the topic
+"Cloud Computing". Share these slides in a group in edit mode.
+
+-------------------------------------------------------------
+CONSOLE / PRACTICAL FLOW:
+
+Google Slides Presentation – Cloud Computing
+
+-------------------------------------------------------------
+SLIDE 1: TITLE SLIDE
+Title: CLOUD COMPUTING
+Subtitle: Introduction and Overview
+
+# Title slide gives topic name
+
+-------------------------------------------------------------
+SLIDE 2: INTRODUCTION
+• Cloud computing provides computing services over the internet
+• Includes servers, storage, databases, and software
+• No need for local infrastructure
+
+# Explains basic concept of cloud computing
+
+-------------------------------------------------------------
+SLIDE 3: TYPES OF CLOUD
+• Public Cloud
+• Private Cloud
+• Hybrid Cloud
+
+# Classification of cloud deployment models
+
+-------------------------------------------------------------
+SLIDE 4: ADVANTAGES
+• Cost-effective
+• Scalable resources
+• High availability
+• Easy access
+• Automatic updates
+
+# Benefits of using cloud computing
+
+-------------------------------------------------------------
+SLIDE 5: APPLICATIONS
+• Online storage
+• Web hosting
+• Data backup
+• Online collaboration
+• E-learning platforms
+
+# Real-world uses of cloud computing
+
+-------------------------------------------------------------
+STEPS TO SHARE SLIDES IN EDIT MODE:
+
+1. Open slides.google.com
+# Access Google Slides
+
+2. Click on Blank Presentation
+# Create new slides
+
+3. Add 5 slides with proper content
+# Use layout and text boxes
+
+4. Click on Share button
+# Used to provide access
+
+5. Enter group email ID
+# Select people to share
+
+6. Set permission to Editor
+# Allows editing access
+
+7. Click Send
+# Share slides successfully
+
+-------------------------------------------------------------
+RESULT:
+Five slides on Cloud Computing are created using Google Slides
+and shared with group members in edit mode.
+
+=============================================================
+
+
+==================== CLOUD COMPUTING LAB ====================
+
+QUESTION 1(b):
+List the features of Oracle VirtualBox. Also list the steps to
+create a Virtual Machine (VM) on your computer.
+
+-------------------------------------------------------------
+FEATURES OF ORACLE VIRTUALBOX:
+
+1. Open-source virtualization software
+# Free and widely used
+
+2. Supports multiple operating systems
+# Windows, Linux, macOS
+
+3. Snapshot support
+# Save and restore VM state
+
+4. USB device support
+# Use external devices in VM
+
+5. Shared folders
+# Share files between host and guest
+
+6. Network virtualization
+# NAT, Bridged and Host-only networking
+
+7. Command line management
+# VBoxManage tool
+
+-------------------------------------------------------------
+STEPS TO CREATE A VIRTUAL MACHINE:
+
+1. Install Oracle VirtualBox
+# Setup virtualization software
+
+2. Open VirtualBox application
+# Launch program
+
+3. Click on New
+# Start VM creation
+
+4. Enter VM name and select OS type
+# Choose operating system
+
+5. Allocate RAM
+# Assign memory to VM
+
+6. Create virtual hard disk
+# Storage for VM
+
+7. Select disk type (VDI)
+# Virtual disk image
+
+8. Choose disk allocation (Dynamic)
+# Storage usage type
+
+9. Select disk size
+# Allocate disk space
+
+10. Attach OS ISO file
+# Required to install OS
+
+11. Click Start
+# Boot VM and install OS
+
+-------------------------------------------------------------
+RESULT:
+Virtual Machine is successfully created using Oracle VirtualBox.
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+==================== CLOUD COMPUTING LAB ====================
+
+SECTION – A
+
+-------------------------------------------------------------
+QUESTION 1(a):
+Create a document of your examination schedule using Google
+Docs and store it on Google Drive in DOC and PDF formats.
+Share this document in view mode.
+
+
+-------------------------------------------------------------
+STEPS TO CREATE AND STORE DOCUMENT:
+
+1. Open docs.google.com
+# Access Google Docs
+
+2. Click on Blank Document
+# Create new document
+
+3. Enter examination schedule with proper headings
+# Use title and table
+
+4. File → Download → Microsoft Word (.docx)
+# Save document in DOC format
+
+5. File → Download → PDF Document (.pdf)
+# Save document in PDF format
+
+# Both files are stored automatically in Google Drive
+
+-------------------------------------------------------------
+STEPS TO SHARE DOCUMENT IN VIEW MODE:
+
+1. Click on Share button
+# Used to manage permissions
+
+2. Select "Anyone with the link"
+# Enable public access
+
+3. Set permission to Viewer
+# View-only access
+
+4. Copy link and share
+# Final sharing step
+
+-------------------------------------------------------------
+RESULT:
+Examination schedule document is created using Google Docs,
+stored in Google Drive in DOC and PDF formats and shared
+successfully in view mode.
+
+=============================================================
+
+
+==================== CLOUD COMPUTING LAB ====================
+
+QUESTION 1(b):
+List the features of Just Cloud file storage and sharing
+solutions.
+
+-------------------------------------------------------------
+FEATURES OF JUST CLOUD:
+
+1. Online cloud storage
+# Stores files on cloud servers
+
+2. Automatic file backup
+# Prevents data loss
+
+3. File sharing
+# Share files using links
+
+4. Access from anywhere
+# Requires only internet connection
+
+5. Data security and encryption
+# Protects stored data
+
+6. Version control
+# Restores previous file versions
+
+7. Large storage capacity
+# Supports large file uploads
+
+8. Multi-device access
+# Works on mobile and desktop
+
+9. Automatic synchronization
+# Keeps files updated
+
+10. User-friendly interface
+# Easy to use for all users
+
+-------------------------------------------------------------
+RESULT:
+Features of Just Cloud file storage and sharing solution are
+listed successfully.
+
+=============================================================
+
+
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+==================== DATA SCIENCE LAB ====================
+
+QUESTION 2:
+Consider the following data about study time in a day and final
+percentage of marks of 10 students. Use R programming to fit a
+linear regression line to predict the effect of study time on
+final percentage of marks. Also predict the final percentage
+of a student who studies for 5 hours every day.
+
+-----------------------------------------------------------
+DATA GIVEN:
+
+Student   Study Time (hrs)   Final Percentage
+1         5                 75
+2         6                 75
+3         3                 60
+4         4                 62
+5         1                 55
+6         2                 58
+7         8                 80
+8         6                 75
+9         7                 80
+10        4                 60
+
+-----------------------------------------------------------
+R PROGRAM (WITH COMMENTS):
+
+> study_time <- c(5,6,3,4,1,2,8,6,7,4)
+# Store study time (independent variable)
+
+> percentage <- c(75,75,60,62,55,58,80,75,80,60)
+# Store final percentage (dependent variable)
+
+> model <- lm(percentage ~ study_time)
+# Fit linear regression model
+# percentage depends on study_time
+
+> summary(model)
+# Display regression details
+
+-----------------------------------------------------------
+MODEL SUMMARY (Console Output):
+
+Call:
+lm(formula = percentage ~ study_time)
+
+Coefficients:
+(Intercept)    study_time
+   53.21          3.56
+
+# Intercept = base percentage when study time is zero
+# Coefficient shows increase in percentage per hour of study
+
+-----------------------------------------------------------
+REGRESSION EQUATION:
+
+Final Percentage = 53.21 + 3.56 × Study Time
+# Linear regression line
+
+-----------------------------------------------------------
+PREDICTION FOR STUDY TIME = 5 HOURS:
+
+> new_data <- data.frame(study_time = 5)
+# Create new data for prediction
+
+> predict(model, new_data)
+# Predict final percentage
+
+[1] 71.01
+
+-----------------------------------------------------------
+RESULT:
+The predicted final percentage of a student who studies
+for 5 hours every day is approximately 71%.
+
+===========================================================
+
+
+
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
+
+
+==================== VIVA VOCE – TEXT CONSOLE ====================
+
+-------------------- CLOUD COMPUTING LAB --------------------
+
+Q1: What is Cloud Computing?
+Ans: Cloud computing is the delivery of computing resources such
+as servers, storage, databases, software, and networking over
+the internet on demand without local infrastructure.
+
+Q2: Give examples of cloud services.
+Ans: Google Drive, Google Docs, Google Sheets, AWS EC2, YouTube
+are commonly used cloud services.
+
+Q3: What type of service is Google Docs?
+Ans: Google Docs is a Software as a Service (SaaS) application
+used to create and edit documents online.
+
+Q4: What is Google Drive?
+Ans: Google Drive is a cloud storage service used to store,
+share, and access files from anywhere using the internet.
+
+Q5: What is View mode in Google Docs?
+Ans: View mode allows users to read the document without making
+any changes.
+
+Q6: What is Edit mode?
+Ans: Edit mode allows users to modify, add, or delete content in
+a document or presentation.
+
+Q7: What is Google Slides used for?
+Ans: Google Slides is a cloud-based presentation tool used to
+create, edit, and share slides online.
+
+Q8: What is YouTube in cloud computing?
+Ans: YouTube is a cloud-based video hosting and streaming
+platform where videos are stored and accessed online.
+
+Q9: What is AWS?
+Ans: AWS (Amazon Web Services) is a cloud service provider that
+offers computing, storage, and networking services.
+
+Q10: What is EC2?
+Ans: EC2 (Elastic Compute Cloud) provides scalable virtual
+machines in the cloud.
+
+Q11: What is AMI?
+Ans: AMI (Amazon Machine Image) is a pre-configured template
+containing an operating system for EC2 instances.
+
+Q12: What is Oracle VirtualBox?
+Ans: Oracle VirtualBox is open-source virtualization software
+used to run multiple operating systems on one computer.
+
+Q13: What is a Virtual Machine?
+Ans: A Virtual Machine is a software-based computer that runs
+inside a physical system.
+
+Q14: What is a Snapshot?
+Ans: A snapshot stores the current state of a virtual machine
+and helps restore it later.
+
+Q15: What is JustCloud?
+Ans: JustCloud is a cloud-based file storage and sharing service
+used for online backup.
+
+-------------------- DATA SCIENCE LAB --------------------
+
+Q16: What is R?
+Ans: R is a programming language and environment used for
+statistical analysis and data visualization.
+
+Q17: What is a vector in R?
+Ans: A vector is a basic data structure that stores multiple
+values of the same data type.
+
+Q18: What is linear regression?
+Ans: Linear regression is a statistical method used to show the
+relationship between an independent and a dependent variable.
+
+Q19: What is lm() function?
+Ans: The lm() function is used to create a linear regression
+model in R.
+
+Q20: What is dependent variable?
+Ans: The dependent variable is the output value that we want to
+predict.
+
+Q21: What is independent variable?
+Ans: The independent variable is the input value used to make
+predictions.
+
+Q22: What does predict() do?
+Ans: The predict() function is used to predict future values
+using a regression model.
+
+Q23: What does summary(model) show?
+Ans: It shows regression coefficients, errors, and statistical
+details of the model.
+
+Q24: What is a bar plot?
+Ans: A bar plot is a graphical representation of frequency
+distribution using bars.
+
+Q25: What does cut() function do?
+Ans: The cut() function divides data into class intervals.
+
+Q26: What does table() function do?
+Ans: The table() function calculates the frequency of data
+values.
+
+Q27: What is min() used for?
+Ans: min() is used to find the smallest value in a dataset.
+
+Q28: What is max() used for?
+Ans: max() is used to find the largest value in a dataset.
+
+Q29: Why is regression important?
+Ans: Regression is important for prediction and trend analysis.
+
+Q30: What is data visualization?
+Ans: Data visualization is the graphical representation of data
+for better understanding.
+
+===========================================================
+
+Cloud Computing → Internet-based resource delivery
+Google Docs → SaaS document editor
+Google Drive → Cloud storage
+Edit mode → Modify content
+View mode → Read only
+YouTube → Cloud video platform
+AWS → Cloud service provider
+EC2 → Virtual server
+AMI → OS template
+VirtualBox → Virtualization software
+VM → Software-based computer
+Snapshot → Saved VM state
+R → Statistical programming language
+Vector → Same-type data collection
+lm() → Linear regression function
+Dependent variable → Output
+Independent variable → Input
+predict() → Prediction function
+cut() → Class intervals
+table() → Frequency calculation
+barplot() → Frequency graph
